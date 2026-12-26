@@ -1,0 +1,94 @@
+name: Build staff APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Install ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Unzip app files
+        run: for z in *.zip; do unzip -o "$z"; done
+      - name: Prepare web files
+        run: |
+          set -e
+          mkdir www
+          cp index.html www/index.html
+          cp icon-512.png www/icon-512.png
+          convert icon-512.png -resize 192x192 www/icon-192.png
+          curl -fsSL -o www/supabase.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js
+          curl -fsSL -o www/qrcode.min.js https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
+          sed -i 's#https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js#supabase.js#; s#https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js#qrcode.min.js#' www/index.html
+          grep -c 'src="supabase.js"' www/index.html
+      - name: Create Android project
+        run: |
+          set -e
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/app@6 @capacitor/browser@6 @capacitor/push-notifications@6
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "in.digitalservice.staff",
+            "appName": "DS Staff",
+            "webDir": "www",
+            "backgroundColor": "#111827",
+            "server": { "androidScheme": "https" },
+            "plugins": { "PushNotifications": { "presentationOptions": ["alert", "sound", "badge"] } }
+          }
+          JSON
+          npx cap add android
+          cp google-services.json android/app/google-services.json
+          npx cap sync android
+      - name: Icon, splash and Google login return link
+        run: |
+          set -e
+          R=android/app/src/main/res
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p).read()
+          f = '''
+          <intent-filter>
+          <action android:name="android.intent.action.VIEW" />
+          <category android:name="android.intent.category.DEFAULT" />
+          <category android:name="android.intent.category.BROWSABLE" />
+          <data android:scheme="in.digitalservice.staff" android:host="auth" />
+          </intent-filter>
+          '''
+          assert '</activity>' in s
+          open(p, 'w').write(s.replace('</activity>', f + '</activity>', 1))
+          PY
+          rm -rf $R/mipmap-anydpi-v26
+          for x in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${x%%:*}; n=${x##*:}
+            mkdir -p $R/mipmap-$d
+            convert icon-512.png -resize ${n}x${n} $R/mipmap-$d/ic_launcher.png
+            cp $R/mipmap-$d/ic_launcher.png $R/mipmap-$d/ic_launcher_round.png
+          done
+          find $R -name splash.png -delete
+          mkdir -p $R/drawable
+          convert -size 1080x1920 xc:'#111827' \( icon-512.png -resize 420x420 \) -gravity center -composite $R/drawable/splash.png
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk DSStaff.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DSStaff-APK
+          path: DSStaff.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: DS Staff build ${{ github.run_number }}
+          files: DSStaff.apk
