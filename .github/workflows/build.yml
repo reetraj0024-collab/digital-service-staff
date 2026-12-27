@@ -76,6 +76,25 @@ jobs:
           find $R -name splash.png -delete
           mkdir -p $R/drawable
           convert -size 1080x1920 xc:'#111827' \( icon-512.png -resize 420x420 \) -gravity center -composite $R/drawable/splash.png
+      - name: Loud notification channel
+        run: |
+          python3 - <<'PY'
+          def rep(p, a, b):
+              s = open(p).read()
+              assert a in s, a
+              open(p, 'w').write(s.replace(a, b, 1))
+          rep('android/app/src/main/assets/public/index.html', 'if (!P) return', "if (!P) return\n  await P.createChannel({ id: 'orders', name: 'Orders', importance: 5, visibility: 1, vibration: true })")
+          rep('android/app/src/main/AndroidManifest.xml', '</application>', '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="orders" /></application>')
+          PY
+      - name: Permanent signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          set -e
+          test -n "$KEYSTORE_B64"
+          mkdir -p ~/.android
+          printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/.android/debug.keystore
+          echo "android { defaultConfig { versionCode ${{ github.run_number }} } ; buildTypes { debug { debuggable false } } }" >> android/app/build.gradle
       - name: Build APK
         working-directory: android
         run: |
