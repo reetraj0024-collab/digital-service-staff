@@ -40,7 +40,7 @@ jobs:
             "appId": "in.digitalservice.staff",
             "appName": "DS Staff",
             "webDir": "www",
-            "backgroundColor": "#111827",
+            "backgroundColor": "#0B1B34",
             "server": { "androidScheme": "https" },
             "plugins": { "PushNotifications": { "presentationOptions": ["alert", "sound", "badge"] } }
           }
@@ -75,7 +75,7 @@ jobs:
           done
           find $R -name splash.png -delete
           mkdir -p $R/drawable
-          convert -size 1080x1920 xc:'#111827' \( icon-512.png -resize 420x420 \) -gravity center -composite $R/drawable/splash.png
+          convert -size 1080x1920 xc:'#0B1B34' \( icon-512.png -resize 420x420 \) -gravity center -composite $R/drawable/splash.png
       - name: Loud notification channel
         run: |
           python3 - <<'PY'
