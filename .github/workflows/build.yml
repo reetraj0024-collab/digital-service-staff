@@ -18,12 +18,7 @@ jobs:
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Unzip app files
-        run: |
-          set -e
-          cp index.html /tmp/index.html
-          for z in *.zip; do unzip -o "$z"; done
-          cp /tmp/index.html index.html
-          grep -q 'drawBanners' index.html
+        run: for z in *.zip; do unzip -o "$z"; done
       - name: Prepare web files
         run: |
           set -e
@@ -35,6 +30,7 @@ jobs:
           curl -fsSL -o www/qrcode.min.js https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js
           sed -i 's#https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js#supabase.js#; s#https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js#qrcode.min.js#' www/index.html
           grep -c 'src="supabase.js"' www/index.html
+          grep -q 'Publish banner' www/index.html
       - name: Create Android project
         run: |
           set -e
