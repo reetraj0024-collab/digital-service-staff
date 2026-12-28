@@ -314,7 +314,7 @@ const bannerList = () => document.querySelector('[name=banner]').value.split('|'
 function drawBanners() {
   const list = bannerList()
   document.getElementById('bm').innerHTML = '<b>Offer banners</b>' + (list.map((t, i) => `<div class="bi">${t.startsWith('https://') ? `<img src="${esc(t)}" alt="Banner ${i + 1}">` : `<p>${esc(t)}</p>`}
-    <div class="ba"><button type="button" onclick="moveBanner(${i})" ${i ? '' : 'disabled'}>⬆ Upar</button><button type="button" onclick="removeBanner(${i})">Hatayein</button></div></div>`).join('') || '<p>Abhi koi banner nahi hai.</p>')
+    <div class="ba"><button type="button" onclick="moveBanner(${i})" ${i ? '' : 'disabled'}>⬆ Move up</button><button type="button" onclick="removeBanner(${i})">Remove</button></div></div>`).join('') || '<p>No banners yet.</p>')
 }
 async function saveBanners(list) {
   const banner = list.join(' | ')
@@ -325,26 +325,26 @@ async function saveBanners(list) {
   return true
 }
 const moveBanner = i => { const l = bannerList(); [l[i - 1], l[i]] = [l[i], l[i - 1]]; saveBanners(l) }
-const removeBanner = i => confirm('Ye banner hatayein?') && saveBanners(bannerList().filter((_, n) => n !== i))
+const removeBanner = i => confirm('Remove this banner?') && saveBanners(bannerList().filter((_, n) => n !== i))
 addBanner = input => {
   const file = input.files[0]
   input.value = ''
   if (!file) return
   const img = new Image(), url = URL.createObjectURL(file)
-  img.onerror = () => { URL.revokeObjectURL(url); alert('Ye photo nahi khul payi') }
+  img.onerror = () => { URL.revokeObjectURL(url); alert('Could not open this photo') }
   img.onload = () => editBanner(img, url)
   img.src = url
 }
 function editBanner(img, url) {
   const box = document.createElement('div')
   box.id = 'be'
-  box.innerHTML = `<h3>Banner aisa dikhega</h3><canvas width="1600" height="900"></canvas>
-    <div class="ba"><button type="button" data-fit="contain">Poori photo</button><button type="button" data-fit="cover">Frame bharein</button></div>
-    <label>Chhota / bada<input type="range" id="bz" min="50" max="300" value="100"></label>
-    <label>Baayein / daayein<input type="range" id="bx" min="-100" max="100" value="0"></label>
-    <label>Upar / neeche<input type="range" id="by" min="-100" max="100" value="0"></label>
-    <label>Khaali jagah ka rang</label><div class="ba">${['#FFFFFF', '#0B1B34', '#FFC64B', '#DCEBFB', '#E53935', '#111111'].map(c => `<button type="button" class="sw2" data-bg="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
-    <div class="ba"><button type="button" id="bno">Cancel</button><button type="button" class="gold" id="byes">Banner lagayein</button></div>`
+  box.innerHTML = `<h3>Banner preview</h3><canvas width="1600" height="900"></canvas>
+    <div class="ba"><button type="button" data-fit="contain">Full photo</button><button type="button" data-fit="cover">Fill frame</button></div>
+    <label>Zoom<input type="range" id="bz" min="50" max="300" value="100"></label>
+    <label>Left / right<input type="range" id="bx" min="-100" max="100" value="0"></label>
+    <label>Up / down<input type="range" id="by" min="-100" max="100" value="0"></label>
+    <label>Background color</label><div class="ba">${['#FFFFFF', '#0B1B34', '#FFC64B', '#DCEBFB', '#E53935', '#111111'].map(c => `<button type="button" class="sw2" data-bg="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+    <div class="ba"><button type="button" id="bno">Cancel</button><button type="button" class="gold" id="byes">Publish banner</button></div>`
   document.body.append(box)
   const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d'), q = id => box.querySelector('#' + id)
   let fit = 'cover', bg = '#FFFFFF'
@@ -365,7 +365,7 @@ function editBanner(img, url) {
       const path = 'banner/' + crypto.randomUUID() + '.jpg'
       const { error } = await db.storage.from('catalog').upload(path, blob, { contentType: 'image/jpeg' })
       if (error) { q('byes').disabled = false; return alert(error.message) }
-      if (await saveBanners([...bannerList(), db.storage.from('catalog').getPublicUrl(path).data.publicUrl])) { close(); alert('Banner lag gaya') }
+      if (await saveBanners([...bannerList(), db.storage.from('catalog').getPublicUrl(path).data.publicUrl])) { close(); alert('Banner published') }
       else q('byes').disabled = false
     }, 'image/jpeg', .9)
   }
