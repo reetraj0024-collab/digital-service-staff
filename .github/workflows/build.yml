@@ -18,7 +18,12 @@ jobs:
       - name: Install ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
       - name: Unzip app files
-        run: for z in *.zip; do unzip -o "$z"; done
+        run: |
+          set -e
+          cp index.html /tmp/index.html
+          for z in *.zip; do unzip -o "$z"; done
+          cp /tmp/index.html index.html
+          grep -q 'drawBanners' index.html
       - name: Prepare web files
         run: |
           set -e
