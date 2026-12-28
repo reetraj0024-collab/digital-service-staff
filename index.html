@@ -1,0 +1,375 @@
+<!doctype html><html lang="en" style="background:#0B1B34"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS Staff</title><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><style>html,body{overscroll-behavior-y:none;background:#0B1B34}body{margin:0;color:#0B1B34;font:15px/1.45 Roboto,system-ui,sans-serif}#app{max-width:600px;margin:auto;min-height:100vh;display:flex;flex-direction:column;color:#fff}
+header{position:relative;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 56px 18px}h1{margin:0;font-size:22px}header button,.online{position:absolute;bottom:16px;background:none;color:#fff;padding:0;margin:0}.back{left:18px;font-size:26px}.right{right:18px}
+.online{right:12px;background:#1F6B3A;border-radius:20px;padding:3px 4px 3px 10px;display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}.online.off{background:#475569}.online .sw{transform:scale(.75);margin:-4px}
+main{flex:1;background:#F0F5FD;color:#0B1B34;border-radius:26px 26px 0 0;padding:14px 12px 170px;margin:0 6px}main.white{background:#fff}
+button,select.soft{font:700 14px Roboto,system-ui;border:0;border-radius:12px;padding:11px 12px;color:#0B1B34;background:none;margin:3px 0}.gold{background:#FFC83D!important}.soft{background:#CBE0FB!important;text-align:center}.bad{background:#FEE2E2}.wide{width:100%}.big{padding:15px;font-size:17px}
+article,.box{display:block;box-sizing:border-box;width:100%;background:#fff;border:1px solid #D6E6FA;border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 3px 12px #2b5a9a1f;color:#0B1B34;text-align:left}
+.row{display:flex;align-items:center;gap:12px}.row>b,.row>div:first-child{flex:1}.tap{padding:16px 14px}.no{font-size:18px}.ln{display:flex;gap:9px;align-items:center;margin:3px 0}
+.pill{background:#CBE0FB;border-radius:10px;padding:4px 12px;font-weight:700;font-size:13px}.green{background:#D3F2DD}.two{display:flex;gap:10px}.two>*{flex:1;min-width:0}.two:empty{display:none}
+.file{display:flex;align-items:center;gap:10px;border:1px solid #D6E6FA;border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}.file span{flex:1}.chev{width:100%;padding:4px;color:#1D4C8F}.info{margin:8px 0;font-size:14px}
+.stats{display:flex;text-align:center}.stats div{flex:1;border-left:1px solid #D6E6FA}.stats div:first-child{border:0}.stats b{display:block;font-size:22px}
+.chips,.seg{display:flex;gap:8px;padding:0 12px 12px}.chips button,.seg button{flex:1;background:#CBE0FB;border-radius:22px;margin:0}.seg{background:#CBE0FB;gap:0;padding:0;margin:0 14px 10px;border-radius:24px}.chips .on,.seg .on{background:#FFC83D}
+.svc{display:flex;align-items:center;gap:7px;padding:15px 0;border-bottom:1px solid #E3EDF9;white-space:nowrap}.svc svg{flex:none}.svc b{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:13px}.svc .pill{padding:4px 8px;font-size:12px}.svc .st{min-width:54px;text-align:center}a{color:#1D5FD1;font-weight:700;cursor:pointer}.svc a{font-size:12px;text-decoration:underline}.edit{padding:8px 0}.upi{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+input,select{box-sizing:border-box;width:100%;padding:11px;margin:4px 0;border:1px solid #BBD8F5;border-radius:12px;background:#fff;color:#0B1B34;font:inherit}input[type=checkbox]{width:auto}label{display:block;margin-top:6px;font-weight:700;font-size:13px}
+input.sw{appearance:none;width:50px;height:28px;border-radius:20px;background:#C3CFE0;border:0;position:relative;padding:0;flex:none}.sw:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px}.sw:checked{background:#FFC83D}.sw:checked:before{left:25px}
+.pinrow{display:flex;gap:8px;align-items:center}input.pin{width:216px;flex:none;border:0;border-radius:0;font:700 20px monospace;letter-spacing:24px;padding:10px 0 10px 9px;background:repeating-linear-gradient(90deg,#DCE9FA 0 30px,transparent 30px 36px) 0 0/216px 100% no-repeat}
+nav{position:fixed;left:6px;right:6px;bottom:48px;max-width:588px;margin:auto;display:flex;background:#fff;border-radius:18px;padding:6px;box-shadow:0 -3px 14px #0002}.native nav{bottom:env(safe-area-inset-bottom)}.native main{padding-bottom:100px}nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#1D4C8F;font-size:12px;margin:0;padding:6px}nav .on{background:#FFEBB0;color:#0B1B34}
+.hero{text-align:center;padding:9vh 0 26px}.logo{width:150px;height:150px;margin:auto;border-radius:50%;background:#FFC83D;color:#0B1B34;display:flex;align-items:center;justify-content:center;font-size:66px;font-weight:800;box-shadow:0 0 40px #FFC83D55}.hero h1{font-size:32px;margin:16px 0 8px}.shop{border:1px solid #3B4F73;border-radius:20px;padding:5px 14px;font-size:14px}.shop i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.welcome{flex:1;background:#F4F8FE;color:#0B1B34;border-radius:30px 30px 0 0;text-align:center;padding:26px 20px}.welcome h2{font-size:30px;margin:0}.welcome p{font-size:17px;color:#274B7A;margin:4px 0 24px}.google{width:100%;display:flex;gap:14px;align-items:center;justify-content:center;background:#fff;border:2px solid #AFCFF5;border-radius:16px;padding:15px;font-size:17px;box-shadow:0 5px 14px #2b5a9a26}.secure{display:flex;justify-content:center;gap:8px;margin:24px 0;color:#274B7A}.welcome small{color:#94A3B8}</style></head><body><div id="splash"><div class="logo">DS</div><p>DS Staff</p></div>
+<style>#splash{position:fixed;inset:0;z-index:99;background:#0B1B34;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 20px system-ui,sans-serif;transition:opacity .3s}
+#splash .logo{width:120px;height:120px;border-radius:50%;background:#F5B81C;color:#0B1B34;font-size:52px;display:flex;align-items:center;justify-content:center;animation:pop .6s ease-out,pulse 1.2s .6s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) }}@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 14px #F5B81C33}}</style>
+<script>(()=>{const s=document.getElementById('splash'),t=Date.now(),hide=()=>setTimeout(()=>{s.style.opacity=0;setTimeout(()=>s.remove(),300)},Math.max(0,1200-(Date.now()-t)));
+const w=setInterval(()=>{const a=document.getElementById('app');if((a&&!a.textContent.startsWith('Loading'))||Date.now()-t>8000){clearInterval(w);hide()}},100)})()</script>
+<div id="app">Loading…</div>
+<script src="supabase.js"></script>
+<script>
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
+const CAP = window.Capacitor && window.Capacitor.Plugins || {}
+const db = supabase.createClient('https://qqfhejwnutpkwshvaaym.supabase.co', 'sb_publishable_-UJo2a0NxieZgnvMQfREkQ_R2K0CwTN', NATIVE ? { auth: { flowType: 'pkce', detectSessionInUrl: false } } : undefined)
+const $ = s => document.querySelector(s)
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')
+let me, user
+const words = { pending: '🆕 New order', payment_verified: '✅ Payment verified', in_progress: '🎨 In progress', assigned: '🛵 Assigned', picked_up: '📦 Picked up', out_for_delivery: '🚚 Out for delivery', delivered: '✔️ Delivered', cancelled: '❌ Cancelled', unpaid: 'Not paid', submitted: 'Payment to check', paid: 'Paid', rejected: 'Payment rejected' }
+const out = async () => { await db.auth.signOut(); location.reload() }
+const signIn = async () => {
+  if (!NATIVE) return db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/', queryParams: { prompt: 'select_account' } } })
+  const { data, error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'in.digitalservice.staff://auth', skipBrowserRedirect: true, queryParams: { prompt: 'select_account' } } })
+  if (error) return alert(error.message)
+  await CAP.Browser.open({ url: data.url })
+}
+async function run(query, next) {
+  const { data, error } = await query
+  if (error) return alert(error.message)
+  if (typeof data === 'string' && data) alert(data)
+  next?.()
+}
+function setStatus(id, status, hasRider) {
+  if (!status) return
+  if (status === 'out_for_delivery' && !hasRider && !confirm('No rider assigned. After this you cannot assign one until you change the status back. Continue?')) return orders()
+  if (status === 'delivered' && !confirm('Mark as delivered? This closes the order.')) return orders()
+  db.rpc('admin_status', { p_order: id, p_status: status }).then(({ error }) => {
+    alert(error ? error.message : 'Status updated')
+    orders()
+  })
+}
+function act(id, action, rider) {
+  if (action === 'cancel' && !confirm('Cancel this order?')) return
+  run(db.rpc('admin_order', { p_order: id, p_action: action, p_rider: rider || null }), () => {
+    if (action === 'resetpin') alert('PIN unlocked. The rider can try the same PIN again.')
+    orders()
+  })
+}
+async function see(bucket, path) {
+  const { data, error } = await db.storage.from(bucket).createSignedUrl(path, 300)
+  if (error) return alert(error.message)
+  if (NATIVE) return CAP.Browser.open({ url: data.signedUrl })
+  location.href = data.signedUrl
+}
+async function put(id, kind, input) {
+  const file = input.files[0]
+  const { error } = await db.storage.from('deliverables').upload(`${id}/${kind}/${kind}.${file.name.split('.').pop()}`, file, { upsert: true })
+  alert(error ? error.message : 'Uploaded')
+}
+
+const setRider = on => run(db.rpc('set_rider', { p_email: $('#mail').value.trim(), p_on: on }), profile)
+const settle = id => confirm('Cash received from rider?') && run(db.rpc('settle_cash', { p_rider: id }), profile)
+
+const option = (d, service_id) => db.from('variants').upsert({ service_id, name: d.get('option').trim(), size: d.get('size'), base_price: +d.get('price'), offer_price: null, urgent_fee: +d.get('urgent'), is_active: true }, { onConflict: 'service_id,name,size' })
+async function addService(e) {
+  e.preventDefault()
+  const d = new FormData(e.target), button = e.target.querySelector('button'), name = d.get('name').trim()
+  if (!name) return alert('Enter a service name')
+  button.disabled = true
+  const stop = error => { alert(error.message); button.disabled = false }
+  const all = await db.from('services').select('id, name, deleted')
+  if (all.error) return stop(all.error)
+  const old = all.data.find(s => s.name.toLowerCase() === name.toLowerCase())
+  if (old && !old.deleted) return stop({ message: 'A service with this name already exists' })
+  const row = { name: old ? old.name : name, category_id: d.get('cat'), description: d.get('description').trim() || null, format: d.has('digital') ? 'Online file' : null, digital_only: d.has('digital'), is_active: true, deleted: false, stock: 'available' }
+  const r = await (old ? db.from('services').update(row).eq('id', old.id) : db.from('services').insert(row)).select().single()
+  if (r.error) return stop(r.error)
+  if (old) await db.from('variants').update({ is_active: false }).eq('service_id', old.id)
+  const v = await option(d, r.data.id)
+  alert(v.error ? 'Service added, but the option failed: ' + v.error.message : 'Service added')
+  prices()
+}
+function addOption(e, id) {
+  e.preventDefault()
+  run(option(new FormData(e.target), id), prices)
+}
+const setStock = (id, stock) => run(db.from('services').update({ stock }).eq('id', id), prices)
+const removeService = id => confirm('Delete this service? Old orders stay safe.') && run(db.from('services').update({ deleted: true, is_active: false }).eq('id', id), prices)
+const edit = (id, change) => run(db.from('variants').update(change).eq('id', id), prices)
+const savePrice = id => edit(id, { base_price: +document.getElementById('p' + id).value })
+
+const online = v => run(db.from('rider_status').upsert({ rider_id: user.id, is_online: v }), jobs)
+const step = (id, status) => run(db.rpc('rider_step', { p_order: id, p_status: status }), jobs)
+const pin = id => run(db.rpc('verify_pin', { p_order: id, p_pin: document.getElementById('n' + id).value }), jobs)
+
+async function samples(id, input) {
+  const file = input.files[0]
+  if (file.size > 5e6) return alert('Photo must be under 5 MB')
+  const path = id + '/' + crypto.randomUUID() + '.' + file.name.split('.').pop()
+  const up = await db.storage.from('catalog').upload(path, file)
+  if (up.error) return alert(up.error.message)
+  run(db.from('service_images').insert({ service_id: id, path }), prices)
+}
+const hideSample = id => confirm('Remove this sample photo?') && run(db.from('service_images').update({ is_active: false }).eq('id', id), prices)
+function addCoupon(e) {
+  e.preventDefault()
+  const d = new FormData(e.target), code = d.get('code').trim().toUpperCase()
+  if (!/^[A-Z0-9]+$/.test(code)) return alert('Use only letters and numbers in the code')
+  run(db.from('coupons').upsert({ code, percent: +d.get('percent'), min_total: +d.get('min'), active: true }), () => { coupons(); offerNotice(code, +d.get('percent')) })
+}
+const flip = (code, active) => run(db.from('coupons').update({ active }).eq('code', code), async () => {
+  coupons()
+  if (active) offerNotice(code, (await db.from('coupons').select('percent').eq('code', code).single()).data?.percent)
+})
+async function sendNotice(title, body, url) {
+  try { alert('Sent to ' + (await push({ action: 'send', title, body, url })).sent + ' phone(s)') }
+  catch (e) { alert('Not sent: ' + e.message) }
+}
+const offerNotice = (code, percent) => confirm('Send a notification to all customers about ' + code + '?') && sendNotice('New offer', 'Use code ' + code + ' and get ' + percent + '% off', '/')
+async function addBanner(input) {
+  const file = input.files[0]
+  if (!file) return
+  if (file.size > 2e6) return alert('Choose a photo under 2 MB')
+  const path = 'banner/' + crypto.randomUUID() + '.' + file.name.split('.').pop()
+  const { error } = await db.storage.from('catalog').upload(path, file)
+  if (error) return alert(error.message)
+  const box = document.querySelector('[name=banner]')
+  box.value = [box.value, db.storage.from('catalog').getPublicUrl(path).data.publicUrl].filter(Boolean).join(' | ')
+  alert('Photo added. Now tap Save.')
+}
+async function push(body) {
+  const { data, error } = await db.functions.invoke('push', { body })
+  if (error) throw error
+  return data
+}
+async function enablePush(app) {
+  try {
+    if (!user) return
+    if (NATIVE) return await nativePush(app)
+    if (window.Notification?.permission !== 'granted') return
+    const reg = await navigator.serviceWorker.ready
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: (await push({ action: 'key' })).key })
+    await push({ action: 'sub', app: app, sub: sub.toJSON() })
+  } catch (e) { console.error(e) }
+}
+async function nativePush(app) {
+  const P = CAP.PushNotifications
+  if (!P) return
+  await P.createChannel({ id: 'orders', name: 'Orders', importance: 5, visibility: 1, vibration: true })
+  await P.removeAllListeners()
+  await P.addListener('registration', ({ value }) => push({ action: 'sub', app, sub: { endpoint: 'https://fcm.googleapis.com/native/' + value, fcm: value } }).catch(console.error))
+  await P.addListener('registrationError', e => console.error(e))
+  await P.addListener('pushNotificationActionPerformed', () => { tab = 'orders'; orders() })
+  let p = await P.checkPermissions()
+  if (p.receive !== 'granted') p = await P.requestPermissions()
+  if (p.receive === 'granted') await P.register()
+}
+const bell = () => !NATIVE && 'Notification' in window && Notification.permission === 'default' ? '<button onclick="Notification.requestPermission().then(() => { this.remove(); enablePush(\'staff\') })">🔔 Turn on alerts</button>' : ''
+const notify = async body => { if (window.Notification?.permission === 'granted') (await navigator.serviceWorker.ready).showNotification('DS Staff', { body, icon: '/icon-192.png' }) }
+let seen
+async function watch() {
+  if (!user) return
+  const { data } = await db.from('orders').select('id, status, payment_status').order('created_at', { ascending: false }).limit(30)
+  if (!data) return
+  const now = new Map(data.map(o => [o.id, o.status + o.payment_status]))
+  if (seen) data.filter(o => seen.get(o.id) !== now.get(o.id)).forEach(o => seen.has(o.id) && notify('Order updated: ' + words[o.status]))
+  seen = now
+}
+setInterval(watch, 30000)
+
+async function start() {
+  user = (await db.auth.getSession()).data.session?.user
+  if (!user) return signScreen()
+  me = (await db.from('profiles').select('*').eq('id', user.id).single()).data
+  if (me?.is_active && me.role === 'admin') { enablePush('staff'); watch(); return orders() }
+  if (me?.is_active && me.role === 'delivery_boy') { tab = 'jobs'; watch(); return jobs() }
+  $('#app').innerHTML = `<p>${esc(user.email)} is not a staff account.</p>` + btn('Sign out', 'out()')
+}
+if (NATIVE) {
+  CAP.App.addListener('appUrlOpen', async ({ url }) => {
+    if (!url.startsWith('in.digitalservice.staff://auth')) return
+    try { await CAP.Browser.close() } catch (e) {}
+    const q = new URL(url).searchParams, code = q.get('code')
+    if (!code) return alert(q.get('error_description') || 'Sign-in failed. Please try again.')
+    const { error } = await db.auth.exchangeCodeForSession(code)
+    if (error) return alert(error.message)
+    location.reload()
+  })
+  CAP.App.addListener('backButton', () => tab === 'orders' || tab === 'jobs' ? CAP.App.exitApp() : go(me?.role === 'admin' ? 'orders' : 'jobs'))
+}
+
+function btn(l,c){return`<button class="gold" onclick="${c}">${l}</button>`}
+const P={orders:'M3 11l9-8 9 8M5 10v11h5v-6h4v6h5V10',jobs:'M4 8h16v12H4zM9 8V4h6v4M4 13h16',prices:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',growth:'M5 20v-5M10 20v-8M15 20v-6M20 20V9M4 10l6-5 4 3 6-5',profile:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-8 16-8 16 0z',phone:'M5 3h4l2 5-3 2a11 11 0 006 6l2-3 5 2v4c-9 2-18-7-16-16z',doc:'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7',img:'M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4M15 8h1',print:'M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z',shop:'M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6',card:'M3 6h18v13H3zM3 10h18M6 15h5',cash:'M4 7h15v-3H5a2 2 0 00-1 3v12h17V7M16 13h2',out:'M14 4H5v16h9M10 12h11M17 8l4 4-4 4',lock:'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4',bell:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4'}
+const ic=(k,n=18)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${P[k]}"/></svg>`
+const G='<svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.2-10.4 7.2-17.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 010-9.2l-7.9-6.2a24 24 0 000 21.6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>'
+let tab='orders',show='all',sub='coupons'
+const open_=new Set(), tog=k=>{open_.has(k)?open_.delete(k):open_.add(k);go(tab,true)}
+const fileBtn=(l,b,p)=>`<button class="soft" data-b="${b}" data-p="${esc(p)}" onclick="see(this.dataset.b,this.dataset.p)">${l}</button>`
+const line=(k,t)=>`<div class="ln">${ic(k,16)}<span>${t}</span></div>`
+const sw=(on,call,l)=>`<input type="checkbox" class="sw" aria-label="${l}" ${on?'checked':''} onchange="${call}">`
+const go=(t,stay)=>{tab=t;if(!stay)scrollTo(0,0);return({orders,prices,growth,profile:()=>me.role==='admin'?profile():mine(),jobs,cash:jobs})[t]()}
+function page(body,right=''){
+  const ad=me?.role==='admin', tabs=ad?[['orders','Orders'],['prices','Catalog'],['growth','Growth'],['profile','Profile']]:[['jobs','Jobs'],['cash','Cash'],['profile','Profile']]
+  const title={orders:'Orders',prices:'Catalog & Prices',growth:'Growth',profile:ad?'Admin Profile':'Profile',jobs:'My Jobs',cash:'Cash'}[tab]
+  $('#app').innerHTML=`<header>${ad&&tab!=='orders'?`<button class="back" aria-label="Back" onclick="go('orders')">←</button>`:''}<h1>${title}</h1>${tab==='orders'?`<button class="right" aria-label="Sign out" onclick="confirm('Sign out?')&&out()">${ic('out',24)}</button>`:right}</header>${body}<nav>${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${ic(k,24)}${l}</button>`).join('')}</nav>`
+}
+async function signScreen(){
+  const s=(await db.from('settings').select('shop_open').single()).data
+  $('#app').innerHTML=`<div class="hero"><div class="logo">DS</div><h1>DS Staff</h1><span class="shop"><i style="background:${s&&!s.shop_open?'#94A3B8':'#34D058'}"></i>${s&&!s.shop_open?'Shop closed':'Shop open'}</span></div><div class="welcome"><h2>Welcome!</h2><p>Admin &amp; Rider Login</p><button class="google" onclick="signIn()">${G}Continue with Google</button><div class="secure">${ic('lock',17)}Secure staff access</div><small>v5</small></div>`
+}
+const oid=o=>'#'+o.id.slice(0,4).toUpperCase()
+const who=o=>{const c=o.order_contacts;return(c?line('profile',esc(c.name))+line('phone',`<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`):'')+line('doc',`${esc(o.price_snapshot.service)} • ₹${o.total}`)}
+const more=o=>{const p=o.price_snapshot,c=o.order_contacts;return`<div class="info"><b>${words[o.status]||esc(o.status)}</b><br>${esc(p.variant)}, quantity ${p.quantity||1}, ${esc(p.quality||'standard')}<br>${p.discount?`${esc(p.coupon)}: ₹${p.discount} off<br>`:''}${o.mode==='cod'?'Cash on delivery':'UPI'} (${words[o.payment_status]||esc(o.payment_status)})<br>Deliver by: ${o.deadline?new Date(o.deadline).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'Not set'}<br>Address: ${c?.address?esc(c.address):p.digital?'Digital order':'Not given'}<br>Notes: ${esc(o.notes)}</div>`}
+async function orders(){
+  const [a,r,s]=await Promise.all([db.from('orders').select('*, order_contacts(*), payments(*)').order('created_at',{ascending:false}).limit(50),db.from('profiles').select('id, name, role, is_active'),db.from('rider_status').select('*')])
+  if(tab!=='orders')return
+  if(a.error)return page(`<main>${esc(a.error.message)}</main>`)
+  const all=a.data,riders=(r.data||[]).filter(x=>x.role==='delivery_boy')
+  const online=riders.filter(x=>x.is_active&&s.data?.some(y=>y.rider_id===x.id&&y.is_online))
+  const grp=o=>['delivered','cancelled'].includes(o.status)?'done':o.status==='pending'?'new':'run', n=k=>all.filter(o=>k==='all'||grp(o)===k).length
+  page(`<div class="chips">${[['all','All'],['new','New'],['run','Active'],['done','Closed']].map(([k,l])=>`<button class="${show===k?'on':''}" onclick="show='${k}';orders()">${l}</button>`).join('')}</div><main><div class="box stats"><div><b>${n('all')}</b>Total</div><div><b>${n('new')}</b>New</div><div><b>${n('run')}</b>Active</div></div>${all.filter(o=>show==='all'||grp(o)===show).map(o=>{
+    const g=grp(o),live=g!=='done',dig=o.price_snapshot.digital,pay=o.payments.find(p=>p.status==='submitted'),ex=open_.has(o.id),rd=riders.find(x=>x.id===o.rider_id)
+    return`<article><div class="row"><b class="no">${oid(o)}</b><span class="pill ${g==='run'?'green':''}">${{new:'New',run:'Active',done:'Closed'}[g]}</span></div>${who(o)}
+    ${pay?`<div class="info">UTR <b>${esc(pay.utr)}</b> ${fileBtn('Screenshot','payments',pay.screenshot_path)}<br>Check your bank before approving.</div>`:''}
+    <div class="two">${pay?`<button class="gold" onclick="confirm('Is this money in your bank?')&&act('${o.id}','paid')">Approve Payment</button>`:''}${live&&!dig?`<select class="soft" onchange="act('${o.id}','assign',this.value)" ${online.length?'':'disabled'}><option value="">${rd?esc(rd.name):online.length?'Assign Rider':'No rider online'}</option>${online.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>`:''}</div>
+    ${dig?['preview','final'].map(k=>`<label class="file">${ic(k==='preview'?'img':'doc',16)}<span>${k==='preview'?'Preview':'Final'}</span>›<input type="file" hidden onchange="put('${o.id}','${k}',this)"></label>`).join(''):''}
+    <button class="chev" aria-label="More" onclick="tog('${o.id}')">${ex?'Less ▴':'More ▾'}</button>
+    ${ex?more(o)+o.refs.map((p,i)=>fileBtn('Customer file '+(i+1),'uploads',p)).join('')+(live?`<select onchange="setStatus('${o.id}',this.value,${!!o.rider_id})"><option value="">Change status</option><option value="pending">Pending</option><option value="in_progress">Order confirmed</option>${dig?'':'<option value="out_for_delivery">Out for delivery</option>'}<option value="delivered">Delivered</option></select>${dig&&o.payment_status==='paid'?`<button class="gold" onclick="act('${o.id}','delivered')">Mark delivered</button>`:''}${o.mode==='cod'?`<button class="soft" onclick="act('${o.id}','resetpin')">Unlock PIN</button>`:''}${pay?`<button class="bad" onclick="act('${o.id}','reject')">Reject payment</button>`:''}<button class="bad" onclick="act('${o.id}','cancel')">Cancel order</button>`:''):''}</article>`}).join('')||'<p>No orders here.</p>'}</main>`)
+}
+const sizes='<select name="size"><option value="square">Square</option><option value="a4">A4</option><option value="status">Status</option></select>'
+const optFields=`<label>Size${sizes}</label><label>Price ₹<input type="number" name="price" min="1" placeholder="e.g. 50" required></label><label>Urgent extra ₹<input type="number" name="urgent" min="0" value="30" required></label>`
+async function prices(){
+  const [a,c]=await Promise.all([db.from('services').select('*, variants(*), service_images(*)').order('name'),db.from('categories').select('*').order('name')])
+  if(tab!=='prices')return
+  if(a.error||c.error)return page(`<main>${esc((a.error||c.error).message)}</main>`)
+  page(`<main class="white">${a.data.filter(s=>!s.deleted).map(s=>{
+    const st=s.stock||'available',on=s.variants.filter(v=>v.is_active),n=s.name,kind=/poster|thumb|chart/i.test(n)?'img':/print/i.test(n)?'print':/banner/i.test(n)?'shop':'doc'
+    return`<div class="svc">${ic(kind,24)}<b>${esc(n)}</b><span class="pill gold">${on.length?'₹'+Math.min(...on.map(v=>v.offer_price??v.base_price)):'—'}</span><span class="pill st ${st==='available'?'green':''}">${{available:'Available',out:'Out',na:'NA'}[st]}</span><a onclick="tog('${s.id}')">Edit</a><a onclick="removeService('${s.id}')">Delete</a></div>${open_.has(s.id)?`<div class="edit"><div class="two">${[['available','Available'],['out','Out'],['na','NA']].map(([k,l])=>`<button class="${st===k?'gold':'soft'}" onclick="setStock('${s.id}','${k}')">${l}</button>`).join('')}</div>${s.variants.map(v=>`<div class="info"><b>${esc(v.name)}</b> (${esc(v.size)})${v.is_active?'':' hidden'}<div class="two"><label>Price ₹<input type="number" id="p${v.id}" value="${v.base_price}"></label><label>Urgent extra ₹<input type="number" min="0" id="u${v.id}" value="${v.urgent_fee}"></label></div><div class="two"><button class="gold" onclick="edit('${v.id}',{base_price:+$('#p${v.id}').value,urgent_fee:+$('#u${v.id}').value})">Save</button><button class="soft" onclick="edit('${v.id}',{is_active:${!v.is_active}})">${v.is_active?'Hide':'Show'}</button></div></div>`).join('')}<form onsubmit="addOption(event,'${s.id}')"><label>New option name<input name="option" required></label>${optFields}<button class="soft">Add option</button></form><label class="file">${ic('img',16)}<span>Add sample photo</span>›<input type="file" accept="image/*" hidden onchange="samples('${s.id}',this)"></label>${s.service_images.filter(x=>x.is_active).map(x=>`<img src="${esc(db.storage.from('catalog').getPublicUrl(x.path).data.publicUrl)}" alt="Sample" height="70" onclick="hideSample('${x.id}')">`).join(' ')}</div>`:''}`}).join('')}
+  <button class="gold wide" onclick="tog('add')">＋ Add Service</button>${open_.has('add')?`<form onsubmit="addService(event)"><label>Service name<input name="name" required></label><label>Category<select name="cat">${c.data.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select></label><label>Short description<input name="description"></label><label>First option name<input name="option" value="Basic" required></label>${optFields}<label><input type="checkbox" name="digital"> Online file only (UPI, no delivery)</label><button class="gold wide">Save service</button></form>`:''}</main>`)
+}
+async function growth(){
+  const ist=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})
+  const [c,d,s]=await Promise.all([db.from('coupons').select('*').order('code'),db.from('orders').select('total, created_at').eq('payment_status','paid').neq('status','cancelled').gte('created_at',ist.slice(0,8)+'01T00:00:00+05:30'),db.from('services').select('*').eq('is_active',true).order('name')])
+  if(tab!=='growth')return
+  if(c.error||d.error)return page(`<main>${esc((c.error||d.error).message)}</main>`)
+  const today=d.data.filter(x=>new Date(x.created_at)>=new Date(ist+'T00:00:00+05:30')),sum=l=>'₹'+l.reduce((n,x)=>n+x.total,0)
+  const coup=c.data.map(x=>`<div class="box row"><div><b>${esc(x.code)}</b><br>${x.percent}% off above ₹${x.min_total}</div>${sw(x.active,`flip('${esc(x.code)}',this.checked)`,esc(x.code))}</div>`).join('')+`<button class="soft wide" onclick="tog('coupon')">＋ New coupon</button>${open_.has('coupon')?'<form onsubmit="addCoupon(event)"><input name="code" placeholder="Code" required><input name="percent" type="number" min="1" max="90" placeholder="Discount %" required><input name="min" type="number" min="0" placeholder="Minimum order ₹"><button class="gold wide">Save coupon</button></form>':''}`
+  const stats=(t,l,m)=>`<div class="box stats"><div>${t}<b>${sum(l)}</b></div><div>Orders<b>${l.length}</b></div><div>${m?'Month':'Revenue'}<b>${sum(m||l)}</b></div></div>`
+  const push_=`<form class="box" id="nf"><div class="ln">${ic('bell',20)}<b>Send Push Notification</b></div>${sub==='notices'?'<input name="title" maxlength="60" placeholder="Title" required>':''}<input name="body" maxlength="180" placeholder="Special offer on Digital Charts!" required>${sub==='notices'?`<select name="url"><option value="/">Open: Home</option><option value="/#orders">My orders</option>${(s.data||[]).filter(x=>!x.deleted).map(x=>`<option value="/#s:${x.id}">${esc(x.name)}</option>`).join('')}</select>`:''}<button class="gold wide">Send Alert</button></form>`
+  page(`<div class="seg">${[['coupons','Coupons'],['report','Sales'],['notices','Notify']].map(([k,l])=>`<button class="${sub===k?'on':''}" onclick="sub='${k}';growth()">${l}</button>`).join('')}</div><main>${sub==='coupons'?coup+stats('Today',today)+push_:sub==='report'?stats('Today',today)+stats('This month',d.data)+'<small>Paid orders, by order date.</small>':push_}</main>`)
+  if($('#nf'))$('#nf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(confirm('Send this to all customers?'))sendNotice(f.get('title')||'Digital Service',f.get('body'),f.get('url')||'/')}
+}
+const coupons=growth
+async function profile(){
+  const [r,c,q]=await Promise.all([db.from('profiles').select('*').eq('role','delivery_boy'),db.from('cash_in_hand').select('*'),db.from('settings').select('*').single()])
+  if(tab!=='profile')return
+  if(r.error||c.error||q.error)return page(`<main>${esc((r.error||c.error||q.error).message)}</main>`)
+  const s=q.data,cash=id=>c.data.find(y=>y.rider_id===id)?.amount||0,due=r.data.filter(x=>cash(x.id)>0)
+  const txt=(k,l)=>`<label>${l}<input name="${k}" value="${esc(s[k])}"></label>`
+  page(`<main><button class="box row tap" onclick="tog('rider')">${ic('profile',26)}<b>Add Rider</b>›</button>${open_.has('rider')?`<div class="box">The rider must first sign in on the shop app.<input id="mail" type="email" placeholder="Rider Gmail"><div class="two"><button class="gold" onclick="setRider(true)">Add rider</button><button class="bad" onclick="setRider(false)">Remove rider</button></div></div>`:''}
+  <div class="box"><b>Delivery boys (${r.data.length})</b>${r.data.map(x=>`<div class="row" style="margin-top:8px">${ic('profile',20)}<b>${esc(x.name||'Delivery boy')}${x.is_active===false?' (inactive)':''}</b><span>Cash ₹${cash(x.id)}</span>${cash(x.id)>0?`<button class="soft" onclick="settle('${x.id}')">Settle</button>`:''}</div>`).join('')||'<p>No delivery boy added yet.</p>'}</div>
+  <div class="box row">${ic('cash',26)}<b>Cash in Hand</b><strong>₹${r.data.reduce((n,x)=>n+cash(x.id),0)}</strong><button class="gold" onclick="${due.length===1?`settle('${due[0].id}')`:due.length?`tog('cash')`:`alert('No cash to settle')`}">Settle</button></div>${open_.has('cash')?due.map(x=>`<div class="box row"><b>${esc(x.name)}</b>₹${cash(x.id)}<button class="gold" onclick="settle('${x.id}')">Settle</button></div>`).join(''):''}
+  <div class="box row">${ic('shop',26)}<b>Shop Open / Close</b>${sw(s.shop_open,"setS('shop_open',this)",'Shop open')}</div>
+  <div class="box row">${ic('card',26)}<b>UPI ID</b><span class="upi">${esc(s.upi_id)||'Not set'}</span><a onclick="tog('more')">Edit</a></div>
+  <button class="box row tap" onclick="tog('more')">${ic('shop',26)}<b>More shop settings</b>›</button>${open_.has('more')?`<div class="box">${[['cod_on','Cash on delivery'],['upi_on','UPI'],['reviews_on','Ratings']].map(([k,l])=>`<div class="row"><b>${l}</b>${sw(s[k],`setS('${k}',this)`,l)}</div>`).join('')}<form id="f">${txt('upi_id','UPI ID')}${txt('payee_name','Payee name')}<input type="hidden" name="banner" value="${esc(s.banner)}"><div id="bm"></div><label class="file">${ic('img',16)}<span>Add banner photo</span>›<input type="file" accept="image/*" hidden onchange="addBanner(this)"></label>${txt('whatsapp','WhatsApp with 91')}${txt('instagram','Instagram')}<button class="gold wide">Save</button></form></div>`:''}${bell()}<button class="gold wide big" onclick="out()">Sign out</button></main>`)
+  if($('#bm'))drawBanners()
+  if($('#f'))$('#f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),v={};for(const k of ['upi_id','payee_name','banner','whatsapp','instagram'])v[k]=f.get(k).trim()||null;run(db.from('settings').update(v).eq('id',true),()=>alert('Saved'))}
+}
+const setS=async(k,el)=>{const{error}=await db.from('settings').update({[k]:el.checked}).eq('id',true);if(error){el.checked=!el.checked;alert(error.message)}}
+const mine=()=>page(`<main><div class="box"><b>${esc(me.name)}</b><br>${esc(user.email)}</div>${bell()}<button class="gold wide big" onclick="out()">Sign out</button></main>`)
+async function jobs(){
+  const [a,s,c]=await Promise.all([db.from('orders').select('*, order_contacts(*)').eq('rider_id',user.id).order('created_at',{ascending:false}),db.from('rider_status').select('*').eq('rider_id',user.id),db.from('cash_in_hand').select('*').eq('rider_id',user.id)])
+  if(tab!=='jobs'&&tab!=='cash')return
+  if(a.error)return page(`<main>${esc(a.error.message)}</main>`)
+  const on=s.data?.[0]?.is_online,list=tab==='cash'?a.data.filter(o=>o.status==='delivered'&&o.mode==='cod'):a.data
+  page(`<main><div class="box row">${ic('cash',34)}<div style="flex:1">Cash in Hand<br><strong style="font-size:24px">₹${c.data?.[0]?.amount||0}</strong></div></div>${list.map(o=>{
+    const next={assigned:['picked_up','Picked up'],picked_up:['out_for_delivery','Out for delivery']}[o.status], last=o.status==='out_for_delivery', live=!['delivered','cancelled'].includes(o.status)
+    return`<article><div class="row"><b class="no">${oid(o)}</b><span class="pill green">${(words[o.status]||esc(o.status)).replace(/^\S+ /,'')}</span></div>${who(o)}${live?`<div class="info">${o.payment_status==='paid'?'Paid online':'COD: collect ₹'+o.total}</div>`:''}<div class="two"><button class="soft" onclick="tog('${o.id}')">View Details</button>${next?`<button class="gold" onclick="step('${o.id}','${next[0]}')">${next[1]}</button>`:''}${last&&o.mode!=='cod'?`<button class="gold" onclick="step('${o.id}','delivered')">Delivered</button>`:''}</div>${open_.has(o.id)?more(o):''}${last&&o.mode==='cod'?`<b>Verify PIN</b><div class="pinrow"><input class="pin" id="n${o.id}" inputmode="numeric" maxlength="6" aria-label="6-digit PIN"><button class="gold" onclick="pin('${o.id}')">Verify</button></div>`:''}</article>`}).join('')||'<p>Nothing here yet.</p>'}</main>`,
+  `<label class="online ${on?'':'off'}">${on?'Online':'Offline'}${sw(on,'online(this.checked)','Online')}</label>`)
+}
+if (NATIVE) document.body.classList.add('native')
+start()
+setInterval(() => {
+  const busy = document.activeElement?.matches('input:not([type=checkbox]), select, textarea') || [...document.querySelectorAll('input[type=file], input[id^=n]')].some(x => x.value)
+  if (document.hidden || busy) return
+  if (me?.role === 'admin' && tab === 'orders') orders()
+  if (me?.role === 'delivery_boy' && tab !== 'profile') jobs()
+}, 20000)
+</script>
+<style>
+#bm .bi{margin:8px 0}#bm .bi img,#bm .bi p{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:0;background:#DCEBFB}#bm .bi p{display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box}
+#bm .ba,#be .ba{display:flex;gap:8px;margin-top:6px}#bm .ba button,#be .ba button{flex:1}
+#be{position:fixed;inset:0;z-index:1000;background:#fff;overflow:auto;padding:16px 16px 60px;color:#0B1B34}#be canvas{width:100%;border-radius:14px;border:1px solid #BBD6F5;touch-action:none}
+#be label{display:block;margin:10px 0 0}#be input[type=range]{width:100%}#be button,#bm button{padding:12px;border-radius:12px;border:1px solid #BBD6F5;background:#fff;font-weight:700}#be button.gold{background:#FFC64B}
+#be .sw2{width:44px;height:44px;flex:none!important;border-radius:50%}
+</style>
+<script>
+const bannerList = () => document.querySelector('[name=banner]').value.split('|').map(x => x.trim()).filter(Boolean)
+function drawBanners() {
+  const list = bannerList()
+  document.getElementById('bm').innerHTML = '<b>Offer banners</b>' + (list.map((t, i) => `<div class="bi">${t.startsWith('https://') ? `<img src="${esc(t)}" alt="Banner ${i + 1}">` : `<p>${esc(t)}</p>`}
+    <div class="ba"><button type="button" onclick="moveBanner(${i})" ${i ? '' : 'disabled'}>⬆ Upar</button><button type="button" onclick="removeBanner(${i})">Hatayein</button></div></div>`).join('') || '<p>Abhi koi banner nahi hai.</p>')
+}
+async function saveBanners(list) {
+  const banner = list.join(' | ')
+  const { error } = await db.from('settings').update({ banner: banner || null }).eq('id', true)
+  if (error) { alert(error.message); return false }
+  document.querySelector('[name=banner]').value = banner
+  drawBanners()
+  return true
+}
+const moveBanner = i => { const l = bannerList(); [l[i - 1], l[i]] = [l[i], l[i - 1]]; saveBanners(l) }
+const removeBanner = i => confirm('Ye banner hatayein?') && saveBanners(bannerList().filter((_, n) => n !== i))
+addBanner = input => {
+  const file = input.files[0]
+  input.value = ''
+  if (!file) return
+  const img = new Image(), url = URL.createObjectURL(file)
+  img.onerror = () => { URL.revokeObjectURL(url); alert('Ye photo nahi khul payi') }
+  img.onload = () => editBanner(img, url)
+  img.src = url
+}
+function editBanner(img, url) {
+  const box = document.createElement('div')
+  box.id = 'be'
+  box.innerHTML = `<h3>Banner aisa dikhega</h3><canvas width="1600" height="900"></canvas>
+    <div class="ba"><button type="button" data-fit="contain">Poori photo</button><button type="button" data-fit="cover">Frame bharein</button></div>
+    <label>Chhota / bada<input type="range" id="bz" min="50" max="300" value="100"></label>
+    <label>Baayein / daayein<input type="range" id="bx" min="-100" max="100" value="0"></label>
+    <label>Upar / neeche<input type="range" id="by" min="-100" max="100" value="0"></label>
+    <label>Khaali jagah ka rang</label><div class="ba">${['#FFFFFF', '#0B1B34', '#FFC64B', '#DCEBFB', '#E53935', '#111111'].map(c => `<button type="button" class="sw2" data-bg="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div>
+    <div class="ba"><button type="button" id="bno">Cancel</button><button type="button" class="gold" id="byes">Banner lagayein</button></div>`
+  document.body.append(box)
+  const canvas = box.querySelector('canvas'), ctx = canvas.getContext('2d'), q = id => box.querySelector('#' + id)
+  let fit = 'cover', bg = '#FFFFFF'
+  const draw = () => {
+    const k = Math[fit === 'cover' ? 'max' : 'min'](1600 / img.naturalWidth, 900 / img.naturalHeight) * q('bz').value / 100
+    const w = img.naturalWidth * k, h = img.naturalHeight * k
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, 1600, 900)
+    ctx.drawImage(img, (1600 - w) / 2 + q('bx').value / 100 * Math.abs(1600 - w) / 2, (900 - h) / 2 + q('by').value / 100 * Math.abs(900 - h) / 2, w, h)
+  }
+  const close = () => { URL.revokeObjectURL(url); box.remove() }
+  box.oninput = draw
+  box.querySelectorAll('[data-fit]').forEach(b => b.onclick = () => { fit = b.dataset.fit; q('bz').value = 100; q('bx').value = q('by').value = 0; draw() })
+  box.querySelectorAll('[data-bg]').forEach(b => b.onclick = () => { bg = b.dataset.bg; draw() })
+  q('bno').onclick = close
+  q('byes').onclick = () => {
+    q('byes').disabled = true
+    canvas.toBlob(async blob => {
+      const path = 'banner/' + crypto.randomUUID() + '.jpg'
+      const { error } = await db.storage.from('catalog').upload(path, blob, { contentType: 'image/jpeg' })
+      if (error) { q('byes').disabled = false; return alert(error.message) }
+      if (await saveBanners([...bannerList(), db.storage.from('catalog').getPublicUrl(path).data.publicUrl])) { close(); alert('Banner lag gaya') }
+      else q('byes').disabled = false
+    }, 'image/jpeg', .9)
+  }
+  draw()
+}
+</script>
+</body></html>
